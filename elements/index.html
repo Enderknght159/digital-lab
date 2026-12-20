@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دمج العناصر — الجدول الدوري والروابط الكيميائية | المختبر الرقمي</title>
+  <meta name="description" content="لعبة دمج العناصر: بطاقات أيونات موجبة وسالبة، ادمج أيونين متكاملين لتكوين مركّب صحيح مثل NaCl، مع درس مبسّط وجدول دوري تفاعلي وتحدٍّ سريع." />
+  <meta name="theme-color" content="#008253" />
+  <link rel="icon" type="image/png" href="../assets/img/logo-color.png" />
+  <link rel="stylesheet" href="../assets/css/lab.css" />
+  <link rel="stylesheet" href="elements.css" />
+</head>
+<body>
+
+  <!-- ===== أيقونات SVG ===== -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h5"/></symbol>
+    <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(120 12 12)"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5Z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6.7L21 7"/><path d="M21 3v4h-4"/><path d="M21 13a9 9 0 0 1-15 6.7L3 17"/><path d="M3 21v-4h4"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 6.8L12 17.7 5.7 21l1.3-6.8-5-4.8 7-.9Z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="m12 12 .9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z"/><path d="M8 2h8l-2 5H10Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.5c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4"/><path d="M12 13v5M8 21h8M9 18h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 7h11l-3.5-3.5M17 17H6l3.5 3.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 2h6M10 2v6L5.2 19.2A2 2 0 0 0 7 22h10a2 2 0 0 0 1.8-2.8L14 8V2"/><path d="M7.5 14h9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-view="home" aria-label="دمج العناصر — الرئيسية">
+        <img class="brand-logo" src="../assets/img/logo-color.png" alt="شعار ثانوية الشيخ عبد الكريم الرفاعي الشرعية" />
+        <span class="brand-text">
+          <strong>دمج العناصر</strong>
+          <small>المختبر الرقمي · كيمياء</small>
+        </span>
+      </a>
+
+      <nav class="mainnav" aria-label="أقسام التجربة">
+        <a class="navbtn navbtn-hub" href="../index.html" title="العودة إلى صفحة المختبر الرقمي"><svg class="ic"><use href="#i-home"/></svg>المختبر الرقمي</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="navbtn is-active" type="button" data-view="home"><svg class="ic"><use href="#i-home"/></svg>الرئيسية</button>
+        <button class="navbtn" type="button" data-view="learn"><svg class="ic"><use href="#i-book"/></svg>الدرس</button>
+        <button class="navbtn" type="button" data-view="merge"><svg class="ic"><use href="#i-atom"/></svg>الدمج</button>
+        <button class="navbtn" type="button" data-view="table"><svg class="ic"><use href="#i-list"/></svg>الجدول</button>
+        <button class="navbtn" type="button" data-view="quiz"><svg class="ic"><use href="#i-trophy"/></svg>التحدي</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="iconbtn" id="soundBtn" type="button" aria-label="إيقاف الأصوات" aria-pressed="true"><svg class="ic"><use href="#i-sound"/></svg></button>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي"><svg class="ic"><use href="#i-moon"/></svg></button>
+        <button class="xpchip" id="xpChip" type="button" data-view="home" aria-label="مستواك ونقاطك">
+          <span class="xpchip-level" id="xpChipLevel">1</span>
+          <span class="xpchip-body">
+            <span class="xpchip-title" id="xpChipTitle">مبتدئ</span>
+            <span class="xpchip-bar"><i id="xpChipBar" style="width:0%"></i></span>
+          </span>
+          <span class="xpchip-xp" id="xpChipXp">0 XP</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================= الرئيسية ================= -->
+    <section id="view-home" class="view is-active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker"><svg class="ic"><use href="#i-atom"/></svg>الجدول الدوري والروابط الكيميائية</span>
+          <h1 id="homeTitle">دمج العناصر<br /><span>موجب + سالب = مركّب!</span></h1>
+          <p class="hero-sub">لكل أيون شحنة تنتظر شريكاً يعدلها: ادمج <span class="math">Na⁺</span> مع <span class="math">Cl⁻</span> فيتكوّن ملح الطعام، وجرّب <span class="math">Ca²⁺</span> مع <span class="math">Cl⁻</span> لترى لماذا نحتاج أيونين من الكلور… واكتشف الجدول الدوري في الطريق.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-view="learn"><svg class="ic"><use href="#i-play"/></svg>ابدأ الدرس</button>
+            <button class="btn btn-ghost btn-lg" type="button" data-view="merge"><svg class="ic"><use href="#i-atom"/></svg>العب الدمج</button>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="ic"><use href="#i-check"/></svg>30 مركباً في الدفتر</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>24 أيوناً</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>تحدٍّ من 8 أسئلة</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-orbit hero-orbit-a" aria-hidden="true"><span class="orbit-dot orbit-dot--a"></span><span class="orbit-dot orbit-dot--b"></span></div>
+          <div class="hero-orbit hero-orbit-b" aria-hidden="true"><span class="orbit-dot orbit-dot--c"></span><span class="orbit-dot orbit-dot--d"></span></div>
+
+          <div class="board-card">
+            <div class="board-tape" aria-hidden="true"></div>
+            <div class="board-head">
+              <span class="board-label">دفتر المركّبات</span>
+              <span class="board-stamp">NaCl ✓</span>
+            </div>
+            <div class="el-hero-formula" aria-hidden="true"><span>Na⁺ + Cl⁻</span><span class="op">→</span><span>NaCl</span></div>
+            <svg class="el-hero-art" viewBox="0 0 420 210" role="img" aria-label="أيون الصوديوم الموجب يتحد مع أيون الكلور السالب لتكوين كلوريد الصوديوم">
+              <circle cx="52" cy="44" r="22" fill="none" stroke="#01373c" stroke-opacity=".14" stroke-width="2" stroke-dasharray="5 7"/>
+              <circle cx="382" cy="58" r="17" fill="none" stroke="#01373c" stroke-opacity=".12" stroke-width="2"/>
+              <rect x="62" y="26" width="100" height="100" rx="22" fill="#008253" stroke="#01373c" stroke-width="4.5"/>
+              <text x="112" y="90" text-anchor="middle" font-size="38" font-weight="700" fill="#fff9ec" direction="ltr">Na<tspan font-size="24" dy="-16">+</tspan></text>
+              <circle cx="150" cy="38" r="14" fill="#f2c95c" stroke="#01373c" stroke-width="3"/>
+              <path d="M150 31v14M143 38h14" stroke="#01373c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M186 66v20M176 76h20" stroke="#01373c" stroke-width="6" stroke-linecap="round"/>
+              <rect x="206" y="26" width="100" height="100" rx="22" fill="#f08b62" stroke="#01373c" stroke-width="4.5"/>
+              <text x="256" y="90" text-anchor="middle" font-size="38" font-weight="700" fill="#01373c" direction="ltr">Cl<tspan font-size="24" dy="-16">−</tspan></text>
+              <circle cx="294" cy="38" r="14" fill="#fffdf6" stroke="#01373c" stroke-width="3"/>
+              <path d="M287 38h14" stroke="#01373c" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M184 134v18M176 144l8 8 8-8" fill="none" stroke="#01373c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="94" y="162" width="180" height="38" rx="19" fill="#fff9ec" stroke="#01373c" stroke-width="4"/>
+              <text x="188" y="189" text-anchor="middle" font-size="25" font-weight="700" fill="#01373c" direction="ltr">NaCl</text>
+              <circle cx="256" cy="181" r="5.5" fill="#f2c95c" stroke="#01373c" stroke-width="2.5"/>
+              <path d="M346 36l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fffdf6" stroke="#01373c" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M378 86l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f2c95c" stroke="#01373c" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="352" cy="130" r="6" fill="#8fd0e8" stroke="#01373c" stroke-width="2.5"/>
+            </svg>
+            <div class="board-note">
+              <svg class="ic"><use href="#i-bulb"/></svg>
+              <p>الشحنتان المتضادتان تتجاذبان: <span class="math">(+1) + (−1) = 0</span>. لذلك يتكوّن مركّب متعادل بلا أي شحنة زائدة.</p>
+            </div>
+            <div class="board-answer">
+              <span>أول مركّب</span>
+              <strong>NaCl</strong>
+              <small>ملح الطعام</small>
+            </div>
+          </div>
+
+          <div class="hero-sticker hero-sticker--a" aria-hidden="true">لعبة الدمج</div>
+          <div class="hero-sticker hero-sticker--b" aria-hidden="true">موجب + سالب</div>
+        </div>
+      </div>
+
+      <div class="stat-strip" role="list" aria-label="أرقام المحطة">
+        <div class="stat-item" role="listitem"><b>30</b><span>مركباً في الدفتر</span></div>
+        <div class="stat-item" role="listitem"><b>24</b><span>أيوناً في البطاقات</span></div>
+        <div class="stat-item" role="listitem"><b>29</b><span>عنصراً في الجدول</span></div>
+        <div class="stat-item" role="listitem"><b id="homeXp">0</b><span>نقطة خبرة</span></div>
+      </div>
+
+      <!-- لماذا؟ -->
+      <section class="section" aria-labelledby="whyTitle">
+        <div class="section-head">
+          <h2 id="whyTitle">كيف يرتبط الأيونان <em>معاً؟</em></h2>
+          <p>الذرات المتعادلة تصبح أيونات عندما تفقد إلكترونات أو تكسبها. وبين الموجب والسالب تجاذبٌ كهربائي… هذا هو أساس الرابطة الأيونية.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-tag">أيون موجب (كاتيون)</span>
+            <div class="why-visual">Na → Na⁺ + e⁻</div>
+            <p>الفلزات تفقد إلكتروناتها الخارجية فتصبح شحنتها موجبة: <span class="math">Na⁺</span>، <span class="math">Ca²⁺</span>، <span class="math">Al³⁺</span>.</p>
+          </article>
+          <article class="why-card why-card--mint">
+            <span class="why-tag">أيون سالب (أنيون)</span>
+            <div class="why-visual">Cl + e⁻ → Cl⁻</div>
+            <p>اللافلزات تكسب إلكترونات فتصبح شحنتها سالبة: <span class="math">Cl⁻</span>، <span class="math">O²⁻</span>، <span class="math">SO₄²⁻</span>.</p>
+          </article>
+          <article class="why-card why-card--dark">
+            <span class="why-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+            <h3>(+2) + 2×(−1) = 0</h3>
+            <p>المركّب متعادل دائماً: مجموع الشحنات الموجبة يساوي مجموع الشحنات السالبة. جرّب الدمج واكتشف الصيغ بنفسك!</p>
+            <button class="textlink" type="button" data-view="merge">افتح لعبة الدمج <svg class="ic"><use href="#i-chevron"/></svg></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- اختر طريقك -->
+      <section class="section" aria-labelledby="pathsTitle">
+        <div class="section-head">
+          <h2 id="pathsTitle">اختر <em>طريقك</em></h2>
+          <p>افهم كيف تتكوّن الأيونات وتتعادل شحناتها، ثم أطلق العنان للدمج، واستكشف الجدول الدوري.</p>
+        </div>
+        <div class="paths-grid paths-3">
+          <button class="path-card path-main" type="button" data-view="learn">
+            <span class="path-badge">ابدأ هنا</span>
+            <span class="path-icon"><svg class="ic"><use href="#i-book"/></svg></span>
+            <span class="path-title">درس تفاعلي<br />من الصفر</span>
+            <span class="path-desc">خمس خطوات قصيرة: من الذرة إلى كتابة الصيغة، مع سؤال بعد كل فكرة.</span>
+            <span class="path-cta">افتح الدرس <svg class="ic"><use href="#i-chevron"/></svg></span>
+            <span class="path-art" aria-hidden="true">
+              <svg viewBox="0 0 190 150">
+                <rect x="30" y="18" width="58" height="58" rx="14" fill="#f2c95c" stroke="#01373c" stroke-width="4"/>
+                <text x="59" y="56" text-anchor="middle" font-size="28" font-weight="700" fill="#01373c" font-family="Hacen Algeria, Tahoma, sans-serif">+</text>
+                <rect x="104" y="18" width="58" height="58" rx="14" fill="#f08b62" stroke="#01373c" stroke-width="4"/>
+                <text x="133" y="58" text-anchor="middle" font-size="34" font-weight="700" fill="#01373c" font-family="Hacen Algeria, Tahoma, sans-serif">−</text>
+                <path d="M96 88v20M86 100l10 10 10-10" fill="none" stroke="#d5e9dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+                <rect x="44" y="116" width="102" height="26" rx="13" fill="#fffdf6" stroke="#01373c" stroke-width="3.5"/>
+              </svg>
+            </span>
+          </button>
+          <button class="path-card path-lab" type="button" data-view="merge">
+            <span class="path-icon"><svg class="ic"><use href="#i-atom"/></svg></span>
+            <span class="path-title">لعبة الدمج</span>
+            <span class="path-desc">12 بطاقة أيون في كل جولة: ادمج الزوج الصحيح واملأ دفتر المركّبات.</span>
+            <span class="path-cta">ابدأ الدمج <svg class="ic"><use href="#i-chevron"/></svg></span>
+          </button>
+          <button class="path-card path-quiz" type="button" data-view="quiz">
+            <span class="path-icon"><svg class="ic"><use href="#i-trophy"/></svg></span>
+            <span class="path-title">التحدي السريع</span>
+            <span class="path-desc">ثمانية أسئلة في الشحنات والصيغ والروابط الكيميائية.</span>
+            <span class="path-cta">ابدأ التحدي <svg class="ic"><use href="#i-chevron"/></svg></span>
+          </button>
+        </div>
+
+        <div class="el-table-teaser">
+          <span class="el-table-teaser-ic" aria-hidden="true"><svg class="ic"><use href="#i-list"/></svg></span>
+          <div>
+            <b>الجدول الدوري المبسّط</b>
+            <span>29 عنصراً مع بطاقة لكل عنصر: عدده الذري وكتلته ودورته ومجموعته والأيون الذي يكوّنه.</span>
+          </div>
+          <button class="btn btn-soft btn-sm" type="button" data-view="table"><svg class="ic"><use href="#i-atom"/></svg>استكشف الجدول</button>
+        </div>
+      </section>
+
+      <!-- تقدّمك -->
+      <section class="section" id="myProgress" aria-labelledby="progTitle">
+        <div class="section-head">
+          <h2 id="progTitle">تقدّمك في <em>المحطة</em></h2>
+          <p>كل ما تكتشفه هنا محفوظ على هذا الجهاز. عُد متى شئت وأكمل من حيث توقفت.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-main">
+            <div class="progress-level">
+              <span class="progress-level-badge" id="progLevelBadge">1</span>
+              <div>
+                <b id="progTitleText">مبتدئ</b>
+                <small id="progSubText">0 XP</small>
+              </div>
+            </div>
+            <div class="progress-bar" aria-hidden="true"><i id="progBar"></i></div>
+            <div class="progress-meta">
+              <span><svg class="ic"><use href="#i-target"/></svg>المركّبات: <b id="progFound">0 / 30</b></span>
+              <span><svg class="ic"><use href="#i-book"/></svg>أسئلة الدرس: <b id="progLesson">0 / 5</b></span>
+              <span><svg class="ic"><use href="#i-trophy"/></svg>أفضل تحدٍّ: <b id="progQuiz">0 / 8</b></span>
+            </div>
+          </div>
+          <div class="badges-grid" id="homeBadges"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= الدرس ================= -->
+    <section id="view-learn" class="view" aria-labelledby="learnTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="learnTitle">الدرس التفاعلي</h2>
+          <p>خمس خطوات قصيرة: من الذرة إلى الأيون، ثم قاعدة التعادل وكتابة الصيغة، وأخيراً الروابط الكيميائية. بعد كل خطوة سؤال صغير.</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-book"/></svg>الخطوة <span id="lessonStepNum">1</span> من 5</div>
+      </div>
+      <div class="el-lesson">
+        <aside class="el-lesson-side">
+          <div class="el-panel">
+            <div class="el-panel-title">خطوات الدرس <small id="lessonDoneCount">0 / 5</small></div>
+            <ol class="el-lsteps" id="lessonSteps"></ol>
+          </div>
+          <div class="el-tip">
+            <b><svg class="ic"><use href="#i-bulb"/></svg>تذكير</b>
+            الجواب الصحيح في سؤال كل خطوة يمنحك 8 نقاط خبرة، مرة واحدة لكل خطوة.
+          </div>
+        </aside>
+        <div class="el-lesson-main">
+          <div class="el-lprogress" aria-hidden="true"><i id="lessonProgress"></i></div>
+          <article class="el-lesson-card" id="lessonStage"></article>
+          <div class="el-lesson-nav">
+            <button class="btn btn-ghost" id="lessonPrev" type="button"><svg class="ic flip"><use href="#i-chevron"/></svg>السابق</button>
+            <button class="btn btn-primary" id="lessonNext" type="button">التالي <svg class="ic"><use href="#i-chevron"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= لعبة الدمج ================= -->
+    <section id="view-merge" class="view" aria-labelledby="mergeTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="mergeTitle">لعبة دمج العناصر</h2>
+          <p>اختر أيوناً موجباً (بطاقة شحنها +) وأيوناً سالباً (بطاقة شحنها −). إذا تعادلت الشحنتان تكوّن مركّب متعادل وانضم إلى دفترك… وإن كانتا متشابهتين تنافر الأيونان!</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-atom"/></svg>اكتشفت <span id="mergeFoundCount">0</span> من 30 مركباً</div>
+      </div>
+
+      <div class="el-lab">
+        <aside class="el-side">
+          <div class="el-panel">
+            <div class="el-panel-title">دفتر المركّبات <small id="notebookCount">0 / 30</small></div>
+            <div class="el-notebook" id="notebook"></div>
+            <div class="el-extra-line" id="extraLine">اكتشافات إضافية خارج الدفتر: <b>0</b></div>
+            <div class="el-extra-line" id="dnaLine" hidden></div>
+          </div>
+          <div class="el-panel">
+            <div class="el-panel-title">دليل العائلات</div>
+            <div class="el-legend" id="ionLegend"></div>
+          </div>
+          <div class="el-tip">
+            <b><svg class="ic"><use href="#i-bulb"/></svg>كيف أدمج؟</b>
+            اضغط بطاقة موجبة ثم بطاقة سالبة (أو العكس). إن تساوى مقدار الشحنتين كانت النسبة 1 : 1، وإلا يحتاج المركّب إلى أكثر من أيون… والصيغة تُحسب تلقائياً!
+          </div>
+        </aside>
+
+        <div class="el-main">
+          <div class="el-merge-card">
+            <div class="el-merge-head">
+              <h3>طاولة الدمج</h3>
+              <span class="el-merge-hint">أيون موجب + أيون سالب = مركّب متعادل</span>
+            </div>
+            <div class="el-workbench" id="workbench">
+              <div class="el-slot" id="slotCat">
+                <span class="el-slot-tag">أيون موجب (+)</span>
+                <div class="el-slot-empty"><b>+</b>اختر أيوناً موجباً</div>
+              </div>
+              <span class="el-plus" aria-hidden="true">+</span>
+              <div class="el-slot" id="slotAn">
+                <span class="el-slot-tag">أيون سالب (−)</span>
+                <div class="el-slot-empty"><b>−</b>اختر أيوناً سالباً</div>
+              </div>
+              <span class="el-arrow" aria-hidden="true"><svg class="ic"><use href="#i-chevron"/></svg></span>
+              <div class="el-slot el-slot--result" id="slotResult">
+                <span class="el-slot-tag">المركّب</span>
+                <div class="el-slot-body" id="slotResultBody"><span class="qmark">؟</span></div>
+              </div>
+            </div>
+            <div class="el-merge-msg" id="mergeMsg" aria-live="polite"></div>
+          </div>
+
+          <div class="el-hand-card">
+            <div class="el-hand-head">
+              <h3>بطاقات الأيونات <span class="el-hand-count" id="handCount"></span></h3>
+              <div class="el-hand-tools">
+                <button class="btn btn-soft btn-sm" id="reshuffleBtn" type="button"><svg class="ic"><use href="#i-shuffle"/></svg>خلط بطاقات جديدة</button>
+              </div>
+            </div>
+            <div class="el-hand" id="hand"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= الجدول الدوري ================= -->
+    <section id="view-table" class="view" aria-labelledby="tableTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="tableTitle">الجدول الدوري المبسّط</h2>
+          <p>29 عنصراً مع بطاقة لكل عنصر. اضغط أي عنصر لتعرف عدده الذري وكتلته ودورته ومجموعته والأيون الذي يكوّنه… ثم جرّب أيونه في لعبة الدمج.</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-list"/></svg>29 عنصراً · 18 مجموعة</div>
+      </div>
+      <div class="el-table-layout">
+        <div class="el-pt-card">
+          <div class="el-pt-scroll">
+            <div class="el-pt" id="ptable" aria-label="الجدول الدوري المبسّط"></div>
+          </div>
+          <div class="el-pt-legend" id="ptLegend"></div>
+          <p class="el-pt-note">جدول مبسّط للاستخدام المدرسي: يعرض العناصر الأولى وبعض الفلزات الانتقالية الشائعة، والخانات الفارغة أماكن لعناصر أخرى غير معروضة.</p>
+        </div>
+        <aside class="el-detail" id="elDetail" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ================= التحدي ================= -->
+    <section id="view-quiz" class="view" aria-labelledby="quizTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="quizTitle">التحدي السريع</h2>
+          <p>ثمانية أسئلة قصيرة في الأيونات وتعادل الشحنات وكتابة الصيغ والروابط الكيميائية. لكل إجابة صحيحة 8 نقاط خبرة.</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-trophy"/></svg>أفضل نتيجة: <span id="quizBestBadge">0 / 8</span></div>
+      </div>
+      <div class="el-quiz-wrap">
+        <div class="el-quiz-card" id="quizCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="site-foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <img src="../assets/img/logo-white.png" alt="شعار ثانوية الشيخ عبد الكريم الرفاعي الشرعية" />
+        <div>
+          <strong>دمج العناصر</strong>
+          <p>محطة الكيمياء · المختبر الرقمي</p>
+        </div>
+      </div>
+      <p class="foot-note">تجربة تفاعلية في <b>الجدول الدوري والروابط الكيميائية</b> لطلاب الثانوية. تقدّمك محفوظ على هذا الجهاز، ولا تحتاج إلى اتصال بالإنترنت.</p>
+      <nav class="foot-links" aria-label="روابط سريعة">
+        <a href="../index.html">المختبر الرقمي</a>
+        <a href="../mizan/index.html">ميزان الكفتين</a>
+        <a href="../circuits/index.html">مخبر الدارات</a>
+        <a href="../masalat-alsatrain/index.html">مسألة السطرين</a>
+      </nav>
+    </div>
+    <div class="foot-bar">
+      <div class="foot-bar-inner">
+        <span>ثانوية الشيخ عبد الكريم الرفاعي الشرعية · المختبر الرقمي</span>
+        <span class="foot-handle">@Alrifaee.School</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/lab.js"></script>
+  <script src="data.js"></script>
+  <script src="elements.js"></script>
+</body>
+</html>

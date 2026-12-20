@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخبر الدارات — قانون أوم والتسلسل والتوازي | المختبر الرقمي</title>
+  <meta name="description" content="مخبر دارات كهربائية تفاعلي: اختر توصيل المصباحين على التسلسل أو التوازي، وغيّر الجهد والمقاومة، وشاهد شدة إضاءة المصابيح تتغير أو يحترق المصباح عند تجاوز الحد." />
+  <meta name="theme-color" content="#008253" />
+  <link rel="icon" type="image/png" href="../assets/img/logo-color.png" />
+  <link rel="stylesheet" href="../assets/css/lab.css" />
+  <link rel="stylesheet" href="circuits.css" />
+</head>
+<body>
+
+  <!-- ===== أيقونات SVG ===== -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5Z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 11h5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15-6.7L21 7"/><path d="M21 3v4h-4"/><path d="M21 13a9 9 0 0 1-15 6.7L3 17"/><path d="M3 21v-4h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5Z"/><path d="M19 16v4M17 18h4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 6.8L12 17.7 5.7 21l1.3-6.8-5-4.8 7-.9Z"/></symbol>
+    <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><path d="m12 12 .9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z"/><path d="M8 2h8l-2 5H10Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.5c-.8.4-1.3 1-1.3 1.9"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4"/><path d="M12 13v5M8 21h8M9 18h6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7 7h11l-3.5-3.5M17 17H6l3.5 3.5"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h7M15 6h5M4 12h2M10 12h10M4 18h11M19 18h1"/><circle cx="13" cy="6" r="2.2"/><circle cx="8" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  </svg>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- ===== الشريط العلوي ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" data-view="home" aria-label="مخبر الدارات — الرئيسية">
+        <img class="brand-logo" src="../assets/img/logo-color.png" alt="شعار ثانوية الشيخ عبد الكريم الرفاعي الشرعية" />
+        <span class="brand-text">
+          <strong>مخبر الدارات</strong>
+          <small>المختبر الرقمي · فيزياء</small>
+        </span>
+      </a>
+
+      <nav class="mainnav" aria-label="أقسام التجربة">
+        <a class="navbtn navbtn-hub" href="../index.html" title="العودة إلى صفحة المختبر الرقمي"><svg class="ic"><use href="#i-home"/></svg>المختبر الرقمي</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <button class="navbtn is-active" type="button" data-view="home"><svg class="ic"><use href="#i-home"/></svg>الرئيسية</button>
+        <button class="navbtn" type="button" data-view="learn"><svg class="ic"><use href="#i-book"/></svg>الدرس</button>
+        <button class="navbtn" type="button" data-view="lab"><svg class="ic"><use href="#i-bolt"/></svg>المخبر</button>
+        <button class="navbtn" type="button" data-view="quiz"><svg class="ic"><use href="#i-trophy"/></svg>التحدي</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="iconbtn" id="soundBtn" type="button" aria-label="إيقاف الأصوات" aria-pressed="true"><svg class="ic"><use href="#i-sound"/></svg></button>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي"><svg class="ic"><use href="#i-moon"/></svg></button>
+        <button class="xpchip" id="xpChip" type="button" data-view="home" aria-label="مستواك ونقاطك">
+          <span class="xpchip-level" id="xpChipLevel">1</span>
+          <span class="xpchip-body">
+            <span class="xpchip-title" id="xpChipTitle">مبتدئ</span>
+            <span class="xpchip-bar"><i id="xpChipBar" style="width:0%"></i></span>
+          </span>
+          <span class="xpchip-xp" id="xpChipXp">0 XP</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+
+    <!-- ================= الرئيسية ================= -->
+    <section id="view-home" class="view is-active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker"><svg class="ic"><use href="#i-bolt"/></svg>قانون أوم · التسلسل والتوازي</span>
+          <h1 id="homeTitle">مخبر الدارات<br /><span>أشعِل… واحترس من الاحتراق!</span></h1>
+          <p class="hero-sub">اختر كيف يتصل المصباحان: على التسلسل أم على التوازي؟ ثم غيّر الجهد والمقاومة وشاهد شدة الإضاءة تتغير فعلياً… وإذا تجاوز التيار حدّ المصباح، احترق!</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-view="learn"><svg class="ic"><use href="#i-play"/></svg>ابدأ الدرس</button>
+            <button class="btn btn-ghost btn-lg" type="button" data-view="lab"><svg class="ic"><use href="#i-bolt"/></svg>ادخل المخبر</button>
+          </div>
+          <ul class="hero-points">
+            <li><svg class="ic"><use href="#i-check"/></svg>6 مهام مخبرية</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>5 خطوات درس</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>تحدٍّ من 8 أسئلة</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage">
+          <div class="hero-orbit hero-orbit-a" aria-hidden="true"><span class="orbit-dot orbit-dot--a"></span><span class="orbit-dot orbit-dot--b"></span></div>
+          <div class="hero-orbit hero-orbit-b" aria-hidden="true"><span class="orbit-dot orbit-dot--c"></span><span class="orbit-dot orbit-dot--d"></span></div>
+
+          <div class="board-card">
+            <div class="board-tape" aria-hidden="true"></div>
+            <div class="board-head">
+              <span class="board-label">دفتر الدارة</span>
+              <span class="board-stamp">المفتاح مغلق ✓</span>
+            </div>
+            <div class="cx-hero-formula" aria-hidden="true"><span>V</span><span class="op">=</span><span>I × R</span></div>
+            <svg class="cx-hero-art" viewBox="0 0 420 210" role="img" aria-label="دارة كهربائية بمصباح مضيء وبطارية ومقاومة">
+              <defs>
+                <radialGradient id="cxHeroGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe27a" stop-opacity=".95"/>
+                  <stop offset="55%" stop-color="#ffc94a" stop-opacity=".45"/>
+                  <stop offset="100%" stop-color="#ffc94a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="48" cy="36" r="16" fill="none" stroke="#01373c" stroke-opacity=".14" stroke-width="2" stroke-dasharray="4 6"/>
+              <circle cx="386" cy="172" r="5" fill="#f08b62" stroke="#01373c" stroke-width="2"/>
+              <circle cx="210" cy="60" r="72" fill="url(#cxHeroGlow)"/>
+              <path d="M236 60H110V84M110 128V150H196M232 150H252M290 150H310V124M310 86V60H236" fill="none" stroke="#01373c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M210 16v7M170 25l5 6M250 25l-5 6M160 60h7M253 60h7" fill="none" stroke="#e09a2e" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="210" cy="60" r="27" fill="#fff9ec" stroke="#01373c" stroke-width="4.5"/>
+              <path d="M192 42l36 36M228 42l-36 36" fill="none" stroke="#01373c" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="210" cy="60" r="6" fill="#f2c95c" stroke="#01373c" stroke-width="2.5"/>
+              <rect x="88" y="82" width="44" height="48" rx="10" fill="#fffdf6" stroke="#01373c" stroke-width="4.5"/>
+              <path d="M99 92l10 7-10 6 10 6-10 6 10 6-10 6" fill="none" stroke="#01373c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="40" y="50" width="40" height="27" rx="9" fill="#fffdf6" stroke="#01373c" stroke-width="3"/>
+              <text x="60" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#01373c">R</text>
+              <path d="M196 130v40M208 137v26M220 130v40M232 137v26" fill="none" stroke="#01373c" stroke-width="5" stroke-linecap="round"/>
+              <rect x="166" y="178" width="128" height="26" rx="13" fill="#fffdf6" stroke="#01373c" stroke-width="3"/>
+              <text x="230" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="#01373c" direction="ltr">V = 6 V</text>
+              <circle cx="271" cy="150" r="18" fill="#fffdf6" stroke="#01373c" stroke-width="4"/>
+              <text x="271" y="157" text-anchor="middle" font-size="19" font-weight="700" fill="#01373c">A</text>
+              <circle cx="310" cy="86" r="5.5" fill="#01373c"/>
+              <circle cx="310" cy="124" r="5.5" fill="#01373c"/>
+              <path d="M310 122V90" stroke="#01373c" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="310" cy="105" r="7" fill="#f2c95c" stroke="#01373c" stroke-width="2.5"/>
+              <path d="m296 30-9 16h8l-4 15 12-19h-8z" fill="#f2c95c" stroke="#01373c" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+            <div class="board-note">
+              <svg class="ic"><use href="#i-bulb"/></svg>
+              <p>زد الجهد فيزداد التيار، وزد المقاومة فيقلّ التيار. على التسلسل: <span class="math">I = 6 ÷ 25 = 0.24 A</span>.</p>
+            </div>
+            <div class="board-answer">
+              <span>قراءة الأميتر</span>
+              <strong>0.24 A</strong>
+              <small>على التسلسل</small>
+            </div>
+          </div>
+
+          <div class="hero-sticker hero-sticker--a" aria-hidden="true">دارة حيّة</div>
+          <div class="hero-sticker hero-sticker--b" aria-hidden="true">جرّب… ولاحظ</div>
+        </div>
+      </div>
+
+      <div class="stat-strip" role="list" aria-label="أرقام المحطة">
+        <div class="stat-item" role="listitem"><b>6</b><span>مهام مخبرية</span></div>
+        <div class="stat-item" role="listitem"><b>5</b><span>خطوات الدرس</span></div>
+        <div class="stat-item" role="listitem"><b>8</b><span>أسئلة التحدي</span></div>
+        <div class="stat-item" role="listitem"><b id="homeXp">0</b><span>نقطة خبرة</span></div>
+      </div>
+
+      <!-- لماذا؟ -->
+      <section class="section" aria-labelledby="whyTitle">
+        <div class="section-head">
+          <h2 id="whyTitle">ثلاث أفكار <em>تُضيء الدارة</em></h2>
+          <p>قبل أن تدخل المخبر، هذه خلاصة ما ستكتشفه بيدك: قانون واحد يحكم التيار، وتوصيلان مختلفان تماماً، وحدّ لا يتجاوزه المصباح.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-tag">قانون أوم</span>
+            <div class="why-visual">V = I × R</div>
+            <p>الجهد <span class="math">V</span> يدفع الشحنات، والمقاومة <span class="math">R</span> تعارض مرورها، فينتج التيار <span class="math">I = V ÷ R</span>. وكلما زادت المقاومة الكلية قلّ التيار.</p>
+          </article>
+          <article class="why-card why-card--mint">
+            <span class="why-tag">تسلسل أم توازي؟</span>
+            <div class="why-visual">R_eq = R + R_L + R_L</div>
+            <p>على التسلسل طريقٌ واحد يمر به التيار نفسه في كل المصابيح. وعلى التوازي لكل مصباح طريقه، فيتساوى الجهد عبرهما ويتوزع التيار.</p>
+          </article>
+          <article class="why-card why-card--dark">
+            <span class="why-arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
+            <h3>L₂ يتحمل حتى 0.40 A فقط</h3>
+            <p>أما L₁ فيتحمل حتى 0.60 A. إن تجاوز التيار في أحد المصباحين حده احترق؛ على التسلسل ينطفئ الجميع، وعلى التوازي يبقى L₁ مضيئاً… جرّبها لترى الفرق!</p>
+            <button class="textlink" type="button" data-view="lab">افتح المخبر <svg class="ic"><use href="#i-chevron"/></svg></button>
+          </article>
+        </div>
+      </section>
+
+      <!-- اختر طريقك -->
+      <section class="section" aria-labelledby="pathsTitle">
+        <div class="section-head">
+          <h2 id="pathsTitle">اختر <em>طريقك</em></h2>
+          <p>افهم القانون أولاً، ثم أشعل الدارة بيدك، ثم أثبت ما تعلمته في التحدي.</p>
+        </div>
+        <div class="paths-grid paths-3">
+          <button class="path-card path-main" type="button" data-view="learn">
+            <span class="path-badge">ابدأ هنا</span>
+            <span class="path-icon"><svg class="ic"><use href="#i-book"/></svg></span>
+            <span class="path-title">درس تفاعلي<br />من الصفر</span>
+            <span class="path-desc">خمس خطوات قصيرة مع أمثلة محسوبة وسؤال بعد كل فكرة.</span>
+            <span class="path-cta">افتح الدرس <svg class="ic"><use href="#i-chevron"/></svg></span>
+            <span class="path-art" aria-hidden="true">
+              <svg viewBox="0 0 190 150">
+                <circle cx="95" cy="66" r="46" fill="#ffe27a" opacity=".55"/>
+                <path d="M95 18v10M50 28l7 8M140 28l-7 8M38 66h10M142 66h10" stroke="#f2c95c" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+                <circle cx="95" cy="66" r="27" fill="#fff9ec" stroke="#01373c" stroke-width="4"/>
+                <path d="M78 49l34 34M112 49 78 83" stroke="#01373c" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M24 124h50M116 124h50" stroke="#d5e9dd" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+                <path d="M82 108v32M94 113v22M104 108v32M116 113v22" stroke="#f2c95c" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+          <button class="path-card path-lab" type="button" data-view="lab">
+            <span class="path-icon"><svg class="ic"><use href="#i-bolt"/></svg></span>
+            <span class="path-title">المخبر الحي</span>
+            <span class="path-desc">دارة حقيقية الحساب: بدّل التوصيل والجهد والمقاومة وشاهد النتيجة.</span>
+            <span class="path-cta">ادخل المخبر <svg class="ic"><use href="#i-chevron"/></svg></span>
+          </button>
+          <button class="path-card path-quiz" type="button" data-view="quiz">
+            <span class="path-icon"><svg class="ic"><use href="#i-trophy"/></svg></span>
+            <span class="path-title">التحدي السريع</span>
+            <span class="path-desc">ثمانية أسئلة في قانون أوم والتسلسل والتوازي والاحتراق.</span>
+            <span class="path-cta">ابدأ التحدي <svg class="ic"><use href="#i-chevron"/></svg></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- تقدّمك -->
+      <section class="section" id="myProgress" aria-labelledby="progTitle">
+        <div class="section-head">
+          <h2 id="progTitle">تقدّمك في <em>المحطة</em></h2>
+          <p>كل ما تنجزه هنا محفوظ على هذا الجهاز. عُد متى شئت وأكمل من حيث توقفت.</p>
+        </div>
+        <div class="progress-card">
+          <div class="progress-main">
+            <div class="progress-level">
+              <span class="progress-level-badge" id="progLevelBadge">1</span>
+              <div>
+                <b id="progTitleText">مبتدئ</b>
+                <small id="progSubText">0 XP</small>
+              </div>
+            </div>
+            <div class="progress-bar" aria-hidden="true"><i id="progBar"></i></div>
+            <div class="progress-meta">
+              <span><svg class="ic"><use href="#i-target"/></svg>المهام: <b id="progMissions">0 / 6</b></span>
+              <span><svg class="ic"><use href="#i-book"/></svg>أسئلة الدرس: <b id="progLesson">0 / 5</b></span>
+              <span><svg class="ic"><use href="#i-trophy"/></svg>أفضل تحدٍّ: <b id="progQuiz">0 / 8</b></span>
+            </div>
+          </div>
+          <div class="badges-grid" id="homeBadges"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= الدرس ================= -->
+    <section id="view-learn" class="view" aria-labelledby="learnTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="learnTitle">الدرس التفاعلي</h2>
+          <p>خمس خطوات قصيرة: من قانون أوم إلى احتراق المصباح. بعد كل خطوة سؤال صغير يثبّت الفكرة.</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-book"/></svg>الخطوة <span id="lessonStepNum">1</span> من 5</div>
+      </div>
+      <div class="cx-lesson">
+        <aside class="cx-lesson-side">
+          <div class="cx-panel">
+            <div class="cx-panel-title">خطوات الدرس <small id="lessonDoneCount">0 / 5</small></div>
+            <ol class="cx-lsteps" id="lessonSteps"></ol>
+          </div>
+          <div class="cx-tip">
+            <b><svg class="ic"><use href="#i-bulb"/></svg>تذكير</b>
+            الجواب الصحيح في سؤال كل خطوة يمنحك 8 نقاط خبرة، مرة واحدة لكل خطوة.
+          </div>
+        </aside>
+        <div class="cx-lesson-main">
+          <div class="cx-lprogress" aria-hidden="true"><i id="lessonProgress"></i></div>
+          <article class="cx-lesson-card" id="lessonStage"></article>
+          <div class="cx-lesson-nav">
+            <button class="btn btn-ghost" id="lessonPrev" type="button"><svg class="ic flip"><use href="#i-chevron"/></svg>السابق</button>
+            <button class="btn btn-primary" id="lessonNext" type="button">التالي <svg class="ic"><use href="#i-chevron"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= المخبر ================= -->
+    <section id="view-lab" class="view" aria-labelledby="labTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="labTitle">المخبر: الدارة الكهربائية</h2>
+          <p>اختر طريقة التوصيل، وأغلق المفتاح، ثم حرّك الجهد والمقاومة. راقب التيار في كل مصباح… ولا تسمح له بتجاوز حده: 0.60 A لـ L₁ و 0.40 A لـ L₂!</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-target"/></svg>أنجزت <span id="labSolvedCount">0</span> من 6 مهام</div>
+      </div>
+
+      <div class="cx-lab">
+        <aside class="cx-side">
+          <div class="cx-panel">
+            <div class="cx-panel-title">لوحة التحكّم <small>اضبط ثم لاحظ</small></div>
+            <div class="cx-controls">
+              <div class="cx-ctrl-col">
+                <div class="cx-ctrl-label" style="margin-top:0"><svg class="ic"><use href="#i-flip"/></svg>طريقة توصيل المصباحين</div>
+                <div class="cx-seg" role="group" aria-label="طريقة التوصيل">
+                  <button class="cx-seg-btn is-active" type="button" data-mode-btn="series" aria-pressed="true">
+                    <svg viewBox="0 0 58 28" aria-hidden="true"><path class="seg-line" d="M3 14h11M44 14h11"/><circle class="seg-lamp" cx="20" cy="14" r="5.5"/><circle class="seg-lamp" cx="38" cy="14" r="5.5"/><path class="seg-line" d="M25.5 14h7"/></svg>
+                    التسلسل
+                  </button>
+                  <button class="cx-seg-btn" type="button" data-mode-btn="parallel" aria-pressed="false">
+                    <svg viewBox="0 0 58 28" aria-hidden="true"><path class="seg-line" d="M3 14h9M46 14h9M12 14V6h8M12 14v8h8M38 6h8v16h-8M25 6h8M25 22h8"/><circle class="seg-lamp" cx="24" cy="6" r="5"/><circle class="seg-lamp" cx="24" cy="22" r="5"/></svg>
+                    التوازي
+                  </button>
+                </div>
+                <div class="cx-ctrl-label"><svg class="ic"><use href="#i-power"/></svg>المفتاح</div>
+                <button class="cx-switch-btn is-open" id="switchBtn" type="button" aria-pressed="false">
+                  <span id="switchText">أغلق المفتاح ليبدأ التيار</span>
+                  <span class="cx-switch-pill" id="switchPill">مفتوح</span>
+                </button>
+              </div>
+              <div class="cx-ctrl-col">
+                <div class="cx-slider-head" style="margin-top:0">
+                  <span class="name"><svg class="ic"><use href="#i-bolt"/></svg>الجهد V</span>
+                  <span class="cx-stepper-val">
+                    <button class="cx-mini-btn" id="vMinus" type="button" aria-label="إنقاص الجهد"><svg class="ic"><use href="#i-minus"/></svg></button>
+                    <b id="vVal">6.0 V</b>
+                    <button class="cx-mini-btn" id="vPlus" type="button" aria-label="زيادة الجهد"><svg class="ic"><use href="#i-plus"/></svg></button>
+                  </span>
+                </div>
+                <input class="cx-range" id="vRange" type="range" min="3" max="15" step="0.5" value="6" aria-label="الجهد بالفولت" />
+                <div class="cx-range-scale"><span>3 V</span><span>15 V</span></div>
+
+                <div class="cx-slider-head">
+                  <span class="name"><svg class="ic"><use href="#i-sliders"/></svg>المقاومة R</span>
+                  <span class="cx-stepper-val">
+                    <button class="cx-mini-btn" id="rMinus" type="button" aria-label="إنقاص المقاومة"><svg class="ic"><use href="#i-minus"/></svg></button>
+                    <b id="rVal">5 Ω</b>
+                    <button class="cx-mini-btn" id="rPlus" type="button" aria-label="زيادة المقاومة"><svg class="ic"><use href="#i-plus"/></svg></button>
+                  </span>
+                </div>
+                <input class="cx-range" id="rRange" type="range" min="0" max="20" step="1" value="5" aria-label="المقاومة بالأوم" />
+                <div class="cx-range-scale"><span>0 Ω</span><span>20 Ω</span></div>
+
+                <button class="btn btn-soft btn-sm cx-newlamps" id="newLampsBtn" type="button"><svg class="ic"><use href="#i-refresh"/></svg>ركّب مصباحين جديدين</button>
+                <div class="cx-spec-chips">
+                  <span class="tag">R_L = 10 Ω لكل مصباح</span>
+                  <span class="tag tag-gold"><span class="ltr">L₁: 0.60 A · L₂: 0.40 A</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cx-panel">
+            <div class="cx-panel-title">مهام المخبر <small id="labSideDone">0 / 6</small></div>
+            <div class="cx-missions" id="cxMissions"></div>
+          </div>
+
+          <div class="cx-tip">
+            <b><svg class="ic"><use href="#i-bulb"/></svg>تذكير</b>
+            مقاومة كل مصباح 10 Ω، لكن L₁ يتحمل حتى 0.60 A و L₂ حتى 0.40 A فقط. إذا تجاوز التيار في أحد المصباحين حده احترق… وراقب ما يحدث للآخر!
+          </div>
+        </aside>
+
+        <div class="cx-main">
+          <div class="cx-stage" id="cxStage">
+            <div class="cx-stage-head">
+              <div class="cx-stage-title">
+                <span class="cx-pill" id="stageModePill"></span>
+                <span class="cx-pill" id="stageSwitchPill"></span>
+              </div>
+              <span class="cx-stage-hint">النقاط الذهبية تتحرك باتجاه التيار — وسرعتها بقدر شدته</span>
+            </div>
+            <div class="cx-zoom" id="cxZoom">
+              <svg class="cx-svg" id="cxSvg" viewBox="0 0 760 420" data-mode="series" role="img" aria-label="دارة كهربائية: بطارية ومقاومة ومصباحان ومفتاح">
+                <defs>
+                  <radialGradient id="cxGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff3b0" stop-opacity=".98"/>
+                    <stop offset="42%" stop-color="#ffd35c" stop-opacity=".62"/>
+                    <stop offset="100%" stop-color="#ffc94a" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <g class="cx-decor" aria-hidden="true" opacity=".75">
+                  <circle cx="46" cy="34" r="16" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2" stroke-dasharray="4 6"/>
+                  <circle cx="716" cy="396" r="5" fill="#f08b62"/>
+                  <path d="M708 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/>
+                </g>
+
+                <!-- الأسلاك المشتركة -->
+                <g class="cx-wires">
+                  <path d="M150 86H110V360H362"/>
+                  <path d="M400 360H480"/>
+                  <path d="M560 360H650V86"/>
+                </g>
+                <!-- أسلاك التسلسل -->
+                <g class="cx-wires cx-series-only">
+                  <path d="M270 86H370"/>
+                  <path d="M430 86H515"/>
+                  <path d="M575 86H650"/>
+                </g>
+                <!-- أسلاك التوازي (مع الفرع الثاني) -->
+                <g class="cx-wires cx-parallel-only">
+                  <path d="M270 86H470"/>
+                  <path d="M530 86H650"/>
+                  <path d="M380 86V240H470"/>
+                  <path d="M530 240H610V86"/>
+                </g>
+
+                <!-- الشحنات المتحركة -->
+                <g id="electrons" aria-hidden="true"></g>
+
+                <!-- المقاومة R -->
+                <rect class="cx-box" x="150" y="64" width="120" height="44" rx="11"/>
+                <path class="cx-zig" d="M170 86h10l7 -12 11 24 11 -24 11 24 11 -24 11 24 7 -12h11"/>
+                <rect class="cx-chip" x="184" y="18" width="52" height="30" rx="11"/>
+                <text x="210" y="40" text-anchor="middle" font-size="17">R</text>
+
+                <!-- البطارية -->
+                <g fill="none" stroke="currentColor" stroke-linecap="round">
+                  <path d="M362 336V384" stroke-width="4"/>
+                  <path d="M376 346V374" stroke-width="6.5"/>
+                  <path d="M388 336V384" stroke-width="4"/>
+                  <path d="M400 346V374" stroke-width="6.5"/>
+                </g>
+                <rect class="cx-chip" x="336" y="392" width="112" height="26" rx="13"/>
+                <text x="392" y="410" text-anchor="middle" font-size="14" id="svgVLabel" direction="ltr">V = 6.0 V</text>
+
+                <!-- المفتاح -->
+                <g>
+                  <circle cx="480" cy="360" r="6.5" fill="currentColor"/>
+                  <circle cx="560" cy="360" r="6.5" fill="currentColor"/>
+                  <g class="cx-lever">
+                    <path d="M480 360H554" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="516" cy="360" r="8" fill="#f2c95c" stroke="currentColor" stroke-width="2.6"/>
+                  </g>
+                  <text x="520" y="398" text-anchor="middle" font-size="13" class="cx-sub">المفتاح</text>
+                </g>
+
+                <!-- المصباح 1 -->
+                <g class="cx-lamp" id="lamp1" style="transform: translate(400px, 86px)">
+                  <circle class="lamp-glow" r="76" fill="url(#cxGlow)" style="opacity:0"/>
+                  <g class="lamp-rays"><path d="M0 -46V-56M0 46V56M-46 0H-56M46 0H56M-33 -33l-8 -8M33 -33l8 -8M-33 33l-8 8M33 33l8 8"/></g>
+                  <g class="lamp-smoke"><path d="M-9 -34c-6 -7 6 -11 0 -18s5 -10 0 -15"/><path d="M9 -34c6 -7 -6 -11 0 -18s-5 -10 0 -15"/></g>
+                  <circle class="lamp-body" r="30"/>
+                  <g class="lamp-filament"><path d="M-15 -15 15 15M15 -15 -15 15"/></g>
+                  <circle class="lamp-core" r="10" style="opacity:0"/>
+                  <text class="lamp-name" y="-66" text-anchor="middle">L₁</text>
+                  <text class="lamp-read" y="56" text-anchor="middle">0 A</text>
+                </g>
+
+                <!-- المصباح 2 -->
+                <g class="cx-lamp" id="lamp2" style="transform: translate(545px, 86px)">
+                  <circle class="lamp-glow" r="76" fill="url(#cxGlow)" style="opacity:0"/>
+                  <g class="lamp-rays"><path d="M0 -46V-56M0 46V56M-46 0H-56M46 0H56M-33 -33l-8 -8M33 -33l8 -8M-33 33l-8 8M33 33l8 8"/></g>
+                  <g class="lamp-smoke"><path d="M-9 -34c-6 -7 6 -11 0 -18s5 -10 0 -15"/><path d="M9 -34c6 -7 -6 -11 0 -18s-5 -10 0 -15"/></g>
+                  <circle class="lamp-body" r="30"/>
+                  <g class="lamp-filament"><path d="M-15 -15 15 15M15 -15 -15 15"/></g>
+                  <circle class="lamp-core" r="10" style="opacity:0"/>
+                  <text class="lamp-name" y="-66" text-anchor="middle">L₂</text>
+                  <text class="lamp-read" y="56" text-anchor="middle">0 A</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="cx-readouts">
+            <div class="cx-readout"><span>شدة التيار الكلية</span><b id="readItot">0 A</b><small>الخارجة من البطارية</small></div>
+            <div class="cx-readout"><span>المقاومة المكافئة</span><b id="readReq">45 Ω</b><small id="readReqSub">R + R_L + R_L</small></div>
+            <div class="cx-readout"><span>جهد البطارية</span><b id="readV">6.0 V</b><small>الجهد الكلي V</small></div>
+          </div>
+
+          <div class="cx-bottom">
+            <div class="cx-lampcards" id="lampCards"></div>
+            <div class="cx-sheet" id="calcSheet"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= التحدي ================= -->
+    <section id="view-quiz" class="view" aria-labelledby="quizTitle">
+      <div class="page-head">
+        <div>
+          <h2 id="quizTitle">التحدي السريع</h2>
+          <p>ثمانية أسئلة قصيرة في قانون أوم والتسلسل والتوازي واحتراق المصابيح. لكل إجابة صحيحة 8 نقاط خبرة.</p>
+        </div>
+        <div class="page-head-badge"><svg class="ic"><use href="#i-trophy"/></svg>أفضل نتيجة: <span id="quizBestBadge">0 / 8</span></div>
+      </div>
+      <div class="cx-quiz-wrap">
+        <div class="cx-quiz-card" id="quizCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="site-foot">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <img src="../assets/img/logo-white.png" alt="شعار ثانوية الشيخ عبد الكريم الرفاعي الشرعية" />
+        <div>
+          <strong>مخبر الدارات</strong>
+          <p>محطة الفيزياء · المختبر الرقمي</p>
+        </div>
+      </div>
+      <p class="foot-note">تجربة تفاعلية في <b>قانون أوم والدارات الكهربائية</b> لطلاب الثانوية. تقدّمك محفوظ على هذا الجهاز، ولا تحتاج إلى اتصال بالإنترنت.</p>
+      <nav class="foot-links" aria-label="روابط سريعة">
+        <a href="../index.html">المختبر الرقمي</a>
+        <a href="../mizan/index.html">ميزان الكفتين</a>
+        <a href="../elements/index.html">دمج العناصر</a>
+        <a href="../masalat-alsatrain/index.html">مسألة السطرين</a>
+      </nav>
+    </div>
+    <div class="foot-bar">
+      <div class="foot-bar-inner">
+        <span>ثانوية الشيخ عبد الكريم الرفاعي الشرعية · المختبر الرقمي</span>
+        <span class="foot-handle">@Alrifaee.School</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/lab.js"></script>
+  <script src="circuits.js"></script>
+</body>
+</html>
